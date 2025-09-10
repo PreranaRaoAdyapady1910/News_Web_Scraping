@@ -1,0 +1,48 @@
+{% extends 'scraper/base.html' %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <h2>Latest News Articles (Max 10)</h2>
+</div>
+
+{% if articles %}
+    {% for article in articles %}
+    <div class="article-card">
+        <div class="article-title">
+            <a href="/article/{{ article.id }}/" style="text-decoration: none; color: #333;">
+                {{ article.title }}
+            </a>
+        </div>
+        <div class="article-meta">
+            Scraped: {{ article.scraped_date|date:"M d, Y H:i" }}
+            {% if article.published_date %}
+                | Published: {{ article.published_date|date:"M d, Y H:i" }}
+            {% endif %}
+            {% if article.category %}
+                | Category: {{ article.category }}
+            {% endif %}
+        </div>
+        {% if article.summary %}
+        <div style="color: #666; margin-top: 10px;">
+            {{ article.summary|truncatewords:25 }}
+        </div>
+        {% endif %}
+        {% if article.content %}
+        <div style="color: #666; margin-top: 10px;">
+            {{ article.content|truncatewords:30 }}
+        </div>
+        {% endif %}
+        <div style="margin-top: 10px;">
+            <a href="{{ article.url }}" target="_blank" style="color: #4CAF50; text-decoration: none;">
+                Read Original Article →
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div style="text-align: center; padding: 40px; color: #666;">
+        <h3>No articles found</h3>
+        <p>Click the "Scrape Latest News" button above to get started!</p>
+    </div>
+{% endif %}
+{% endblock %}

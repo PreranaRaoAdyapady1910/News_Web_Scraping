@@ -1,0 +1,48 @@
+{% extends 'scraper/base.html' %}
+
+{% block title %}{{ article.title }} - Times of India Scraper{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 20px;">
+    <a href="/" style="color: #4CAF50; text-decoration: none;">&larr; Back to Articles</a>
+</div>
+
+<div class="article-card">
+    <h1 style="color: #333; margin-bottom: 15px;">{{ article.title }}</h1>
+    
+    <div class="article-meta" style="margin-bottom: 20px;">
+        Scraped: {{ article.scraped_date|date:"M d, Y H:i" }}
+        {% if article.published_date %}
+            | Published: {{ article.published_date|date:"M d, Y H:i" }}
+        {% endif %}
+        {% if article.author %}
+            | Author: {{ article.author }}
+        {% endif %}
+        {% if article.category %}
+            | Category: {{ article.category }}
+        {% endif %}
+    </div>
+
+    {% if article.summary %}
+    <div style="background-color: #f0f0f0; padding: 15px; border-left: 4px solid #4CAF50; margin-bottom: 20px;">
+        <strong>Summary:</strong>
+        <p>{{ article.summary }}</p>
+    </div>
+    {% endif %}
+
+    {% if article.content %}
+    <div style="line-height: 1.6; color: #333;">
+        <strong>Content:</strong>
+        <p>{{ article.content|linebreaks }}</p>
+    </div>
+    {% else %}
+    <p style="color: #666; font-style: italic;">No content available for this article.</p>
+    {% endif %}
+
+    <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd;">
+        <a href="{{ article.url }}" target="_blank" style="color: #4CAF50; text-decoration: none; font-weight: bold;">
+            Read Original Article on Times of India →
+        </a>
+    </div>
+</div>
+{% endblock %}
